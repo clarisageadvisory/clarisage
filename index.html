@@ -774,7 +774,7 @@
             <div class="r-row"><span class="k">Gross Amount</span><span class="v" id="w-gross">0.00</span></div>
             <div class="r-row total"><span class="k">Net to Payee</span><span class="v" id="w-net">0.00</span></div>
           </div>
-          <div class="r-note">Withholding agents must remit to GRA by the 15th of the month following deduction. Double taxation agreements may alter non resident rates.</div>
+          <div class="r-note">Withholding agents must remit to GRA by the 15th of the month following deduction. Double taxation agreements may alter non resident rates. Non resident directors' fees use the 20% rate for services; a non resident director paid through payroll is taxed at the flat 25% instead.</div>
         </div>
       </div>
     </div>
@@ -1166,7 +1166,7 @@
           <li><span>Goods, Works &amp; Services</span><span class="v">20%</span></li>
           <li><span>Short Term Insurance Premium</span><span class="v">5%</span></li>
           <li><span>Endorsement Fees / Entertainers</span><span class="v">20%</span></li>
-          <li><span>Non Resident Directors</span><span class="v">25%</span></li>
+          <li><span>Non Resident Directors (as services)</span><span class="v">20%</span></li>
         </ul>
       </div>
 
@@ -1512,7 +1512,7 @@ const WHT_TYPES = {
   works:             { label: 'Supply of Works',                   res: 0.05,  nres: 0.20 },
   services:          { label: 'Supply of Services',                res: 0.075, nres: 0.20 },
   mgmt_tech:         { label: 'Management / Technical Fees',       res: 0.075, nres: 0.20 },
-  directors:         { label: "Directors' Fees / Allowance",       res: 0.20,  nres: 0.25 },
+  directors:         { label: "Directors' Fees / Allowance",       res: 0.20,  nres: 0.20 },
   commission_insure: { label: 'Insurance Agent Commission',        res: 0.10,  nres: 0.20 },
   premium_short:     { label: 'Short Term Insurance Premium',      res: 0.00,  nres: 0.05 },
   entertainer:       { label: 'Non Resident Entertainer',          res: null,  nres: 0.20 },
