@@ -13,9 +13,20 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#FFFFFF">
 <script>
-  // Shared with clarisageadvisory.com: a saved choice wins, otherwise follow the visitor's device.
-  { let t = null; try { t = localStorage.getItem('clarisage-theme') } catch {}
-    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day') }
+  // Day theme from 6am to 6pm on the visitor's own clock, night theme otherwise.
+  // Pressing the switch overrides this until the next 6am or 6pm.
+  window.themeNow = () => {
+    const d = new Date(), h = d.getHours();
+    let t = h >= 6 && h < 18 ? 'day' : 'night';
+    const next = new Date(d); next.setHours(h < 6 ? 6 : h < 18 ? 18 : 30, 0, 0, 0);
+    try {
+      localStorage.removeItem('clarisage-theme');
+      const [pick, until] = (localStorage.getItem('clarisage-pick') || '').split('|');
+      if ((pick === 'day' || pick === 'night') && d < +until && +until <= +next) t = pick;
+    } catch {}
+    return { t, next: +next };
+  };
+  document.documentElement.dataset.theme = themeNow().t;
 </script>
 <style>
   /* ===== Design tokens ===== */
@@ -2101,6 +2112,6 @@ populateWHT();
 runAll();
 prRender();
 </script>
-<script src="theme.js?v=041371f6"></script>
+<script src="theme.js?v=ccdb8fb3"></script>
 </body>
 </html>

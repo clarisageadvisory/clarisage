@@ -10,11 +10,16 @@ const show = t => {
   btn.firstChild.textContent = t === 'night' ? 'Night' : 'Day';
   document.querySelector('meta[name=theme-color]').content = t === 'night' ? '#181A1D' : '#FFFFFF';
 };
-show(root.dataset.theme === 'night' ? 'night' : 'day');
+const follow = () => { const { t } = themeNow(); if (t !== root.dataset.theme || !btn.hasAttribute('aria-checked')) show(t); };
+follow();
+// Keep an open page in step with the clock, including after a phone or laptop wakes up.
+setInterval(follow, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) follow(); });
+addEventListener('pageshow', follow);
 btn.addEventListener('click', () => {
   const t = root.dataset.theme === 'night' ? 'day' : 'night';
   show(t);
-  try { localStorage.setItem('clarisage-theme', t); } catch {}
+  try { localStorage.setItem('clarisage-pick', t + '|' + themeNow().next); } catch {}
   dispatchEvent(new Event('themechange')); // charts redraw in the new colours
 });
 const bar = document.querySelector('header.site .nav-wrap') || document.querySelector('body > nav');
